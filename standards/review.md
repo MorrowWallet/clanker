@@ -1,6 +1,6 @@
 # Review Standards
 
-Treat every `yoroi-classic` repository as blockchain wallet code.
+Treat every `MorrowWallet` repository as blockchain wallet code.
 
 ## Required Posture
 

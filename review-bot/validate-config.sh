@@ -22,7 +22,7 @@ if ! jq -e '
     type == "array" and all(.[]; type == "string");
 
   type == "object"
-  and ((.owner // "yoroi-classic") | type == "string" and length > 0)
+  and ((.owner // "MorrowWallet") | type == "string" and length > 0)
   and ((.reviewer // "") | type == "string")
   and ((.workspace // "repos") | type == "string" and length > 0)
   and ((.worktreeRoot // "review-bot/.runtime/worktrees") | type == "string" and length > 0)

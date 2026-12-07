@@ -1,7 +1,7 @@
-# Yoroi Classic Coding Bot
+# MorrowWallet Coding Bot
 
 Use this skill when starting or resuming a coding-agent session for the
-`yoroi-classic` organization.
+`MorrowWallet` organization.
 
 ## Purpose
 

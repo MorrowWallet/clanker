@@ -1,7 +1,7 @@
-# Yoroi Classic Review Bot
+# MorrowWallet Review Bot
 
 Small local review-bot scaffold for GitHub organizations. The checked-in
-default owner is `yoroi-classic`, but `REVIEW_BOT_OWNER=<org>` or
+default owner is `MorrowWallet`, but `REVIEW_BOT_OWNER=<org>` or
 `config.json` can point it at another org.
 
 The bot polls for open pull requests where the configured reviewer is requested

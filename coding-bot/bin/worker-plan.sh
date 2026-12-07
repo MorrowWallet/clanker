@@ -10,7 +10,7 @@ queue. The script does not spawn agents itself; it gives the orchestrating agent
 the exact scale-up or scale-down action to take.
 
 Environment:
-  CODING_BOT_ORG   GitHub organization to inspect (default: yoroi-classic)
+  CODING_BOT_ORG   GitHub organization to inspect (default: MorrowWallet)
   CODING_BOT_RUNTIME_ROOT
                     Directory for coding-bot scratch files
                     (default: coding-bot/.runtime)
@@ -31,7 +31,7 @@ fi
 
 TARGET="${1:-}"
 CURRENT="${2:-unknown}"
-ORG="${CODING_BOT_ORG:-yoroi-classic}"
+ORG="${CODING_BOT_ORG:-MorrowWallet}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 source "$ROOT/coding-bot/lib/queue.sh"

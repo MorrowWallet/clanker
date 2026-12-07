@@ -79,11 +79,11 @@
   use it in every supported platform and build. Do not preserve a silent CSL
   or legacy-backend fallback as a substitute for wiring and testing the target
   backend.
-- `yoroi-classic/trezor-suite` is the active fork for Trezor Connect packages;
+- `MorrowWallet/trezor-suite` is the active fork for Trezor Connect packages;
   the archived `trezor/connect` repository is not the target for new work.
 - The Trezor CML migration path runs through
   `trezor-connect-flow -> @trezor/connect-web -> @trezor/connect -> @trezor/network-cardano -> coin-selection`.
-  Prefer fixing `yoroi-classic/coin-selection` and then wiring that through
+  Prefer fixing `MorrowWallet/coin-selection` and then wiring that through
   `trezor-suite`, `trezor-connect-flow`, and `yoroi-frontend`.
 - Support CIP-0103 where relevant in extension and mobile signing flows.
 
