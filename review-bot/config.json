@@ -1,6 +1,6 @@
 {
   "owner": "MorrowWallet",
-  "reviewer": "",
+  "reviewer": "wolf31o2",
   "workspace": "repos",
   "worktreeRoot": "review-bot/.runtime/worktrees",
   "runtimeRoot": "review-bot/.runtime",
