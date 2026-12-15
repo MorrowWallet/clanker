@@ -1,7 +1,7 @@
 # Coding Bot
 
 `coding-bot/` is the reusable operating runtime for coding-agent sessions in the
-`yoroi-classic` organization. It follows the shared standards in top-level
+`MorrowWallet` organization. It follows the shared standards in top-level
 `standards/` and adds the queue/startup routines needed to begin a session.
 
 Start a new session by rendering the current bootstrap:

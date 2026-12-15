@@ -1,7 +1,7 @@
 # Shared Standards
 
 `standards/` is the shared policy surface for agent work in the
-`yoroi-classic` organization.
+`MorrowWallet` organization.
 
 - `session.md` covers coding-session behavior, queue discipline, branches,
   issues, commits, product direction, cross-repository migrations, and

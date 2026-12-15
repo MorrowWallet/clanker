@@ -13,7 +13,7 @@ unknown rather than treating the comments as resolved.
 
 ```sh
 gh api -X GET search/issues \
-  -f q='org:yoroi-classic is:issue is:open assignee:@me' \
+  -f q='org:MorrowWallet is:issue is:open assignee:@me' \
   -f per_page=100 \
   --jq '.items[]
     | {
@@ -29,7 +29,7 @@ gh api -X GET search/issues \
 
 ```sh
 gh api -X GET search/issues \
-  -f q='org:yoroi-classic is:pr is:open author:@me' \
+  -f q='org:MorrowWallet is:pr is:open author:@me' \
   -f per_page=100 \
   --jq '.items[]
     | {

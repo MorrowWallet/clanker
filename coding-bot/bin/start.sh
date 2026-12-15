@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 source "$ROOT/coding-bot/lib/queue.sh"
-ORG="${CODING_BOT_ORG:-yoroi-classic}"
+ORG="${CODING_BOT_ORG:-MorrowWallet}"
 TARGET_WORKERS="${CODING_BOT_WORKERS:-}"
 CURRENT_WORKERS="${CODING_BOT_CURRENT_WORKERS:-unknown}"
 RUNTIME_ROOT="${CODING_BOT_RUNTIME_ROOT:-$ROOT/coding-bot/.runtime}"
@@ -84,7 +84,7 @@ print_self_update_status() {
 }
 
 cat <<'HEADER'
-# Yoroi Classic Coding Bot Bootstrap
+# MorrowWallet Coding Bot Bootstrap
 
 Use this as the starting context for a coding-agent session. Refresh live state
 before changing code, and keep assigned work moving before taking new work.

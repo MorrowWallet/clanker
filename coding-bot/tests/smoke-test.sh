@@ -331,6 +331,8 @@ test_start_and_shared_paginated_queue() {
   assert_contains "$calls" "api --paginate -X GET repos/org/second/pulls/2/comments -f per_page=100 --jq .[]"
   assert_contains "$calls" "api --paginate -X GET repos/org/second/issues/2/comments -f per_page=100 --jq .[]"
   assert_contains "$calls" "api graphql"
+  assert_contains "$calls" "org:org is:issue is:open assignee:@me"
+  assert_contains "$calls" "org:org is:pr is:open author:@me"
 
   "$BOT_DIR/bin/worker-plan.sh" --no-queue 1 4 >"$first"
   assert_contains "$first" 'Stop or do not replace `3` worker(s).'
@@ -343,6 +345,34 @@ test_start_and_shared_paginated_queue() {
   set -e
   [[ "$rc" -eq 2 ]] || fail "invalid worker target should exit 2, got $rc"
   assert_contains "$first" "usage:"
+}
+
+test_default_org_is_morrowwallet() {
+  local fake_bin="$TMP_ROOT/default-org-bin"
+  local calls="$TMP_ROOT/default-org-calls.log"
+  local start_output="$TMP_ROOT/default-org-start.out"
+  local worker_output="$TMP_ROOT/default-org-worker.out"
+
+  write_paginated_gh "$fake_bin" "$calls"
+
+  PATH="$fake_bin:$PATH" \
+    FAKE_GH_CALL_LOG="$calls" \
+    CODING_BOT_RUNTIME_ROOT="$TMP_ROOT/default-org-start-runtime" \
+    CODING_BOT_SKIP_UPDATE_CHECK=1 \
+    "$BOT_DIR/bin/start.sh" >"$start_output"
+
+  assert_contains "$start_output" "# MorrowWallet Coding Bot Bootstrap"
+  assert_contains "$calls" "org:MorrowWallet is:issue is:open assignee:@me"
+  assert_contains "$calls" "org:MorrowWallet is:pr is:open author:@me"
+
+  PATH="$fake_bin:$PATH" \
+    FAKE_GH_CALL_LOG="$calls" \
+    CODING_BOT_RUNTIME_ROOT="$TMP_ROOT/default-org-worker-runtime" \
+    "$BOT_DIR/bin/worker-plan.sh" 1 1 >"$worker_output"
+
+  assert_contains "$worker_output" 'Organization: `MorrowWallet`'
+  assert_contains "$calls" "org:MorrowWallet is:issue is:open assignee:@me"
+  assert_contains "$calls" "org:MorrowWallet is:pr is:open author:@me"
 }
 
 test_review_alert_classification() {
@@ -661,6 +691,7 @@ test_workspace_status_json_and_stability() {
 }
 
 test_start_and_shared_paginated_queue
+test_default_org_is_morrowwallet
 test_review_alert_classification
 test_api_queue_does_not_depend_on_auth_status_probe
 test_api_failure_reported_after_status_probe_failure

@@ -129,7 +129,7 @@ review_bot_owner() {
   if [[ -n "${REVIEW_BOT_OWNER:-}" ]]; then
     printf '%s\n' "$REVIEW_BOT_OWNER"
   else
-    review_bot_config_value "$config" '.owner' 'yoroi-classic'
+    review_bot_config_value "$config" '.owner' 'MorrowWallet'
   fi
 }
 
