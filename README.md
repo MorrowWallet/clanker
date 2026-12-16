@@ -1,6 +1,6 @@
 # Clanker
 
-Clanker is the top-level development workspace for the `yoroi-classic`
+Clanker is the top-level development workspace for the `MorrowWallet`
 organization. It pins every other organization repository as a submodule under
 `repos/`, giving humans and coding agents one checkout for cross-repository
 discovery, implementation, testing, and review.
@@ -17,7 +17,7 @@ policy and review posture.
 For a new checkout:
 
 ```sh
-git clone --recurse-submodules git@github.com:yoroi-classic/clanker.git
+git clone --recurse-submodules git@github.com:MorrowWallet/clanker.git
 cd clanker
 ```
 
@@ -36,8 +36,9 @@ otherwise follow the repository's current default branch:
 | Branch | Repositories |
 | --- | --- |
 | `development` | `cardano-wallet-backend` |
-| `develop` | `trezor-suite`, `yoroi`, `yoroi-frontend` |
-| `master` | `CIP4`, `cardano-serialization-lib`, `cip14-js`, `coin-selection`, `message-signing`, `webpack-httpolyglot-server`, `yoroi-graphql-migration-backend` |
+| `develop` | `cardano-wallet-mobile`, `cardano-wallet-frontend`, `trezor-suite` |
+| `main` | `cardano-wallet-config` |
+| `master` | `CIP4`, `cip14-js`, `coin-selection`, `message-signing`, `webpack-httpolyglot-server` |
 
 All other submodules track `main`.
 
@@ -51,8 +52,7 @@ Freshly initialized submodules may be in detached-HEAD state. Switch to a local
 branch before committing:
 
 ```sh
-git -C repos/yoroi switch develop
-git -C repos/cross-csl switch main
+git -C repos/cardano-wallet-mobile switch develop
 ```
 
 For a cross-repository change:
@@ -115,7 +115,7 @@ namespace.
 ./review-bot/stop.sh
 ```
 
-The default organization is `yoroi-classic`, and the default reviewer is the
+The default organization is `MorrowWallet`, and the default reviewer is the
 authenticated GitHub user. Common overrides are:
 
 ```sh

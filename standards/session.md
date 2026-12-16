@@ -38,7 +38,7 @@
   own prompts, review bodies, queues, scratch files, and temporary checkouts.
 - Use `/tmp` only for external tooling that truly needs it, and clean paths
   owned by the current session immediately.
-- `/tmp/yoroi-review-bot` is the reserved runtime of the legacy review service
+- `/tmp/morrowwallet-review-bot` is the reserved runtime of the legacy review service
   outside this checkout. Its locks, worktrees, and caches can be shared with an
   external supervisor, so normal coding and review sessions do not own or
   delete it. Change or retire that path only in an explicit migration task.
@@ -61,12 +61,11 @@
 - `cardano-wallet-backend` is the new backend track for this system.
 - Owned infrastructure should use `blinklabs.cloud` domains for now. Blink Labs
   controls that DNS zone and operates it as the temporary organization-owned
-  landing zone while legacy EMURGO/YoroiWallet endpoints are removed; it is not
+  landing zone while legacy vendor wallet endpoints are removed; it is not
   a promise that temporary service URLs are permanent public interfaces.
-- Remove active runtime/build dependencies on old EMURGO/YoroiWallet-hosted
-  infrastructure. Treat `yoroi-wallet.com`, `yoroiwallet.com`,
-  `emurgornd.com`, and `github.com/Emurgo` as references to eliminate unless
-  historical or clearly inert.
+- Remove active runtime/build dependencies on legacy vendor-hosted
+  infrastructure. Track obsolete hosts in the organization migration issue
+  rather than preserving them as active guidance here.
 - Token metadata work should consider Cardano Foundation's token registry.
 - Pool metadata work should consider IOHK's SMASH server.
 - Prefer dcSpark `cardano-multiplatform-lib` over maintaining our own CSL fork
@@ -84,7 +83,7 @@
 - The Trezor CML migration path runs through
   `trezor-connect-flow -> @trezor/connect-web -> @trezor/connect -> @trezor/network-cardano -> coin-selection`.
   Prefer fixing `MorrowWallet/coin-selection` and then wiring that through
-  `trezor-suite`, `trezor-connect-flow`, and `yoroi-frontend`.
+  `trezor-suite`, `trezor-connect-flow`, and `cardano-wallet-frontend`.
 - Support CIP-0103 where relevant in extension and mobile signing flows.
 
 ## Verification

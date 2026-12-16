@@ -90,7 +90,7 @@ GitHub organization.
 
 - Durable review standards belong in `standards/review.md`; this section is the
   high-level operating summary.
-- Treat every `yoroi-classic` repository as blockchain wallet code. Be pedantic
+- Treat every `MorrowWallet` repository as blockchain wallet code. Be pedantic
   around private keys, mnemonics, passphrases, signing, address derivation,
   wallet storage, transaction construction, fees, token amounts, network IDs,
   and protocol parameters.
