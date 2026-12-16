@@ -50,7 +50,7 @@ Scrutinize:
 
 For dependency updates, inspect direct and transitive movement, runtime
 compatibility, lockfile churn, security impact, and whether meaningful package
-tests cover the behavior Yoroi actually uses.
+tests cover the behavior MorrowWallet actually uses.
 - Validate suspected breakage with concrete evidence: reproduce the install,
   build, or test failure where feasible, and compare with the base revision to
   distinguish a regression from a pre-existing environment or dependency

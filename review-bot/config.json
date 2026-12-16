@@ -39,7 +39,7 @@
     "clanker": {
       "path": "."
     },
-    "yoroi": {
+    "cardano-wallet-mobile": {
       "workdir": "mobile"
     }
   }
